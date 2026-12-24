@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "nexus-media-backend"
 version = "0.1.1b0"
-description = "NEXUS Media Backend — Responsible Media Inspection, Conversion & Export Service"
+description = "Untitled Media Backend — Responsible Media Inspection, Conversion & Export Service"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115.0",

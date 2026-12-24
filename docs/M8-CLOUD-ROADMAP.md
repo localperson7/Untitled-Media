@@ -1,4 +1,4 @@
-# NEXUS Media — M8 Migration Roadmap & Rollback Strategy
+# Untitled Media — M8 Migration Roadmap & Rollback Strategy
 
 **Status:** Planning Complete (M8.0). **Awaiting explicit owner approval before M8.1 implementation.**  
 **Prerequisite Gate:** Complete physical iPhone Safari/PWA acceptance of **M7.6** and ship **`v0.1.1-beta`** before starting cloud migration work so local self-hosted stability is locked in first.
@@ -48,7 +48,7 @@
 - Add minimal production `backend/Dockerfile` (`python:3.13-slim`, `ffmpeg`, non-root user, `--workers 1`, binds `0.0.0.0:$PORT`).
 - Support `VITE_API_BASE_URL` in `frontend/src/api.ts` and `frontend/src/hooks/useJobEvents.ts` (defaults to `""` for local single-origin mode).
 - Update `frontend/public/sw.js` to bypass cross-origin API/download requests.
-- Add Cloud Beta UI indicators: cold-start wake-up banner (`30–60 s`), visible `25 MB` / daily quota status, Turnstile widget when `health.turnstile_site_key` is present, and honest fallback copy pointing users to Self-Hosted NEXUS Media for large files/transcoding.
+- Add Cloud Beta UI indicators: cold-start wake-up banner (`30–60 s`), visible `25 MB` / daily quota status, Turnstile widget when `health.turnstile_site_key` is present, and honest fallback copy pointing users to Self-Hosted Untitled Media for large files/transcoding.
 - Add Cloudflare Pages `_headers` (CSP, HSTS, `X-Content-Type-Options`, `Referrer-Policy`).
 - **Tests:** Local Docker smoke test under strict `--memory=512m --cpus=0.25` container limits (`docker run --memory=512m`) proving zero OOMKills on images, 10–25 MB remux MP4, and MP3 exports!
 

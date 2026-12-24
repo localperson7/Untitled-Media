@@ -7,7 +7,7 @@ from typing import Any, Optional, Set
 
 logger = logging.getLogger("nexus_media.process")
 
-# Tracks PGIDs explicitly created by NEXUS Media via start_new_session=True so we
+# Tracks PGIDs explicitly created by Untitled Media via start_new_session=True so we
 # NEVER accidentally signal an unrelated or parent process group.
 _ISOLATED_PGIDS: Set[int] = set()
 

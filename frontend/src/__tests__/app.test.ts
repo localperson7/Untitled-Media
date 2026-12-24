@@ -44,7 +44,7 @@ function makeJob(overrides: Partial<JobResponse>): JobResponse {
   };
 }
 
-describe('NEXUS Media Frontend Utilities & M6 State Contracts', () => {
+describe('Untitled Media Frontend Utilities & M6 State Contracts', () => {
   it('formats byte sizes accurately in Russian with tabular decimals', () => {
     expect(formatBytes(null)).toBe('—');
     expect(formatBytes(0)).toBe('—');

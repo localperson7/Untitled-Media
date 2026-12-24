@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# NEXUS Media — Public Beta Backend Image (Render Free Target, No Paid Tier Required)
+# Untitled Media — Public Beta Backend Image (Render Free Target, No Paid Tier Required)
 # Build from repository root:
 #   docker build -f deploy/public-beta/Dockerfile -t nexus-media-public-beta:v0.1.1-beta .
 

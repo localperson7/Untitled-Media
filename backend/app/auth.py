@@ -106,7 +106,7 @@ async def enforce_access_control(request: Request) -> None:
             status_code=401,
             detail={
                 "code": "AUTH_REQUIRED",
-                "message": "Требуется код доступа к личному серверу NEXUS Media.",
+                "message": "Требуется код доступа к личному серверу Untitled Media.",
             },
         )
 

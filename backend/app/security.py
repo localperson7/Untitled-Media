@@ -424,7 +424,7 @@ async def validate_url_with_redirects(
     """
     current_url = validate_and_resolve_url(raw_url, allow_loopback=allow_loopback)
     headers = {
-        "User-Agent": "NEXUS-Media/0.1 (+https://github.com/nexus-media; media-inspector)",
+        "User-Agent": "Untitled-Media/0.1 (media-inspector)",
         "Accept": "*/*",
     }
 

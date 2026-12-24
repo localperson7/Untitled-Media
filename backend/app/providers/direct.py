@@ -98,7 +98,7 @@ class DirectMediaProvider(BaseMediaProvider):
         max_bytes = min(PROBE_PREFIX_MAX_BYTES, settings.max_file_size_bytes)
         current_url = validate_and_resolve_url(url)
         headers = {
-            "User-Agent": "NEXUS-Media/0.2 (+https://github.com/nexus-media; media-inspector)",
+            "User-Agent": "Untitled-Media/0.2 (media-inspector)",
             "Range": f"bytes=0-{max_bytes - 1}",
         }
         try:

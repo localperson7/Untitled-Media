@@ -58,7 +58,7 @@ function getErrorHeading(code: string): string {
     case 'MEDIA_UNAVAILABLE':
       return 'Медиафайл недоступен';
     case 'SERVER_OFFLINE':
-      return 'Нет связи с сервером NEXUS Media';
+      return 'Нет связи с сервером Untitled Media';
     default:
       return 'Не удалось проанализировать ссылку';
   }

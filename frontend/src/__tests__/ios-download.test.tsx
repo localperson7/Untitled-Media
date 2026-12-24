@@ -262,6 +262,6 @@ describe('IOSDownloadSheet — M7.6.1 Large-File, Safari vs Standalone PWA & Err
 
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(container.textContent).toContain('Потоковое сохранение через Safari');
-    expect(container.textContent).toContain('Скопировать адрес NEXUS Media для Safari');
+    expect(container.textContent).toContain('Скопировать адрес Untitled Media для Safari');
   });
 });

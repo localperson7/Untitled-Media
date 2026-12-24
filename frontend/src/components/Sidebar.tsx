@@ -1,3 +1,4 @@
+import { BrandMark } from './Brand';
 import {
   Activity,
   CheckCircle2,
@@ -54,12 +55,9 @@ export function Sidebar({
       <div>
         <div className="brand-header">
           <div className="brand-identity">
-            <div className="brand-mark" aria-hidden="true">
-              N
-              <span className="brand-tally" />
-            </div>
+            <BrandMark size={32} />
             <div>
-              <div className="brand-title">NEXUS Media</div>
+              <div className="brand-title">Untitled Media</div>
               <div className="brand-subtitle">Инспектор и экспорт</div>
             </div>
           </div>

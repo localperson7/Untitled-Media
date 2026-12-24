@@ -1,1 +1,1 @@
-"""Extensible media provider package for NEXUS Media."""
+"""Extensible media provider package for Untitled Media."""

@@ -1,6 +1,6 @@
-# NEXUS Media — M8.0 Public-Service Security Review
+# Untitled Media — M8.0 Public-Service Security Review
 
-**Scope:** Gap analysis for exposing NEXUS Media from a private localhost/Tailscale deployment (`v0.1.0-beta`) to an untrusted public internet audience under a strict `$0` cloud budget.  
+**Scope:** Gap analysis for exposing Untitled Media from a private localhost/Tailscale deployment (`v0.1.0-beta`) to an untrusted public internet audience under a strict `$0` cloud budget.  
 **Rule:** Existing SSRF, authentication, and safe-execution controls must **never** be weakened; no DRM, login-wall, or network-filter bypasses may ever be introduced.
 
 ---
@@ -30,4 +30,4 @@
 
 - On the owner's local host, TikTok (`vt.tiktok.com`, `www.tiktok.com`) fails during TLS handshake (`504 SOURCE_NETWORK_TIMEOUT`).
 - Moving the backend to a cloud provider does **not** guarantee TikTok (or YouTube/Instagram) access, because cloud datacenter IP ranges are routinely restricted by platforms (`403 SOURCE_RESTRICTED` / `429 SOURCE_RATE_LIMITED`).
-- NEXUS Media **must never** add proxy pools, residential-IP relays, cookie extraction, captcha solvers, or DRM/login bypasses to work around platform restrictions.
+- Untitled Media **must never** add proxy pools, residential-IP relays, cookie extraction, captcha solvers, or DRM/login bypasses to work around platform restrictions.

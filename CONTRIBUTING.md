@@ -1,6 +1,6 @@
-# Contributing to NEXUS Media
+# Contributing to Untitled Media
 
-Thank you for your interest in contributing to **NEXUS Media**.
+Thank you for your interest in contributing to **Untitled Media**.
 
 ## Guiding Principles
 

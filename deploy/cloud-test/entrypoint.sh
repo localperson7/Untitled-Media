@@ -188,7 +188,7 @@ mkdir -p "$STORAGE_ROOT"
 mkdir -p "$(dirname "$DB_PATH")"
 chmod 700 /tmp/nexus_media 2>/dev/null || true
 
-echo "Starting NEXUS Media Cloud Test Server on 0.0.0.0:${LISTEN_PORT} (auth=mandatory, docs=disabled, transcode=disabled, ytdlp_proxy=enforced, max_jobs=${MAX_JOBS}, max_queued=${MAX_QUEUED}, max_bytes=${MAX_BYTES}, ttl=${JOB_TTL}s, storage_budget=${MAX_TOTAL_STORAGE}B)"
+echo "Starting Untitled Media Cloud Test Server on 0.0.0.0:${LISTEN_PORT} (auth=mandatory, docs=disabled, transcode=disabled, ytdlp_proxy=enforced, max_jobs=${MAX_JOBS}, max_queued=${MAX_QUEUED}, max_bytes=${MAX_BYTES}, ttl=${JOB_TTL}s, storage_budget=${MAX_TOTAL_STORAGE}B)"
 
 # NOTE: Do NOT pass --proxy-headers --forwarded-allow-ips="*" so attackers cannot
 # spoof leftmost X-Forwarded-For values to bypass rate limiting.

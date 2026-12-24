@@ -1,15 +1,15 @@
 {
   "id": "/",
-  "name": "NEXUS Media — Экспорт и сохранение медиа",
-  "short_name": "NEXUS Media",
+  "name": "Untitled Media — Экспорт и сохранение медиа",
+  "short_name": "Untitled Media",
   "description": "Инспекция потоков, экспорт видео в MP4, аудиоэкспорт в MP3 и сохранение оригинальных изображений.",
   "lang": "ru",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#141415",
-  "theme_color": "#141415",
+  "background_color": "#0b0c0e",
+  "theme_color": "#0b0c0e",
   "categories": ["utilities", "multimedia"],
   "icons": [
     {

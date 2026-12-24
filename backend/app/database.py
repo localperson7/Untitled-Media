@@ -65,7 +65,7 @@ MIGRATIONS: List[Tuple[int, str, str]] = [
 
 
 class JobDatabase:
-    """Thread-safe SQLite store for NEXUS Media job history and schema migrations."""
+    """Thread-safe SQLite store for Untitled Media job history and schema migrations."""
 
     def __init__(self, db_path: Path) -> None:
         self.db_path = db_path

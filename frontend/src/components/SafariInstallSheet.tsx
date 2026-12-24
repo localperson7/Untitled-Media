@@ -33,7 +33,7 @@ export function SafariInstallSheet({ open, onClose }: SafariInstallSheetProps) {
               <Smartphone size={18} strokeWidth={1.5} />
             </span>
             <h2 id="safari-guide-title" className="card-title">
-              Установка NEXUS Media на iPhone (Safari PWA)
+              Установка Untitled Media на iPhone (Safari PWA)
             </h2>
           </div>
           <button
@@ -56,7 +56,7 @@ export function SafariInstallSheet({ open, onClose }: SafariInstallSheetProps) {
           <li className="step-item">
             <span className="step-num">1</span>
             <div>
-              Откройте адрес NEXUS Media в браузере <strong>Safari</strong> на
+              Откройте адрес Untitled Media в браузере <strong>Safari</strong> на
               iPhone (по защищённому соединению HTTPS или в локальной сети с
               доверенным сертификатом).
             </div>

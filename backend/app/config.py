@@ -6,7 +6,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    app_name: str = "NEXUS Media API"
+    app_name: str = "Untitled Media API"
     app_version: str = "0.1.1-beta"
     host: str = "127.0.0.1"
     port: int = Field(default=8000, ge=1, le=65535)

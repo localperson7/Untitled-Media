@@ -130,7 +130,7 @@ export function App() {
     if (metaTheme) {
       metaTheme.setAttribute(
         'content',
-        preferences.theme === 'dark' ? '#141415' : '#fafafa'
+        preferences.theme === 'dark' ? '#0b0c0e' : '#e9ecee'
       );
     }
     try {
@@ -143,7 +143,7 @@ export function App() {
         style: preferences.theme === 'dark' ? Style.Dark : Style.Light,
       }).catch(() => {});
       StatusBar.setBackgroundColor({
-        color: preferences.theme === 'dark' ? '#141415' : '#fafafa',
+        color: preferences.theme === 'dark' ? '#0b0c0e' : '#e9ecee',
       }).catch(() => {});
     }
   }, [preferences]);
@@ -310,8 +310,8 @@ export function App() {
           code: 'SERVER_OFFLINE',
           message:
             isCapacitorNative() || getApiBaseUrl()
-              ? 'Сервер NEXUS Media временно не отвечает. Если облачный узел спал, подождите 30–60 секунд и повторите попытку.'
-              : 'Сервер NEXUS Media недоступен. Проверьте подключение к сети или настройки сервера.',
+              ? 'Сервер Untitled Media временно не отвечает. Если облачный узел спал, подождите 30–60 секунд и повторите попытку.'
+              : 'Сервер Untitled Media недоступен. Проверьте подключение к сети или настройки сервера.',
         });
       }
     } finally {
@@ -546,7 +546,7 @@ export function App() {
                   <div style={{ fontWeight: 500 }}>
                     {sseState === 'offline'
                       ? 'Устройство не подключено к сети'
-                      : 'Нет связи с сервером обработки NEXUS Media'}
+                      : 'Нет связи с сервером обработки Untitled Media'}
                   </div>
                   <div className="card-subtitle">
                     {isCapacitorNative() || getApiBaseUrl()

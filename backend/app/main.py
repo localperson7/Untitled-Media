@@ -179,7 +179,7 @@ async def create_auth_session(
             status_code=401,
             detail={
                 "code": "INVALID_ACCESS_TOKEN",
-                "message": "Неверный код доступа к серверу NEXUS Media.",
+                "message": "Неверный код доступа к серверу Untitled Media.",
             },
         )
     set_session_cookie(response, request)

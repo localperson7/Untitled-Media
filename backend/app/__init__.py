@@ -1,3 +1,3 @@
-"""NEXUS Media Backend Package."""
+"""Untitled Media Backend Package."""
 
 __version__ = "0.1.0-beta"

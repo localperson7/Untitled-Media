@@ -409,7 +409,7 @@ export function IOSDownloadSheet({
                   <span>Поделиться / Сохранить в «Файлы»</span>
                 </button>
                 <p className="card-subtitle">
-                  Откроется системное меню iOS прямо поверх NEXUS Media. Выберите{' '}
+                  Откроется системное меню iOS прямо поверх Untitled Media. Выберите{' '}
                   <strong>«Сохранить в Файлы»</strong> или{' '}
                   <strong>«Сохранить видео / изображение»</strong>.
                 </p>
@@ -428,7 +428,7 @@ export function IOSDownloadSheet({
             <p className="card-subtitle">
               В режиме ярлыка «На экран „Домой“» iOS не предоставляет менеджер
               загрузок для потокового сохранения крупных файлов. Выберите один из
-              надёжных способов ниже — NEXUS Media останется открытым:
+              надёжных способов ниже — Untitled Media останется открытым:
             </p>
 
             <button
@@ -443,7 +443,7 @@ export function IOSDownloadSheet({
                   <span>
                     {clipboardTarget.mode === 'direct_file'
                       ? 'Ссылка скопирована — вставьте в Safari'
-                      : 'Адрес NEXUS Media скопирован'}
+                      : 'Адрес Untitled Media скопирован'}
                   </span>
                 </>
               ) : (
@@ -452,7 +452,7 @@ export function IOSDownloadSheet({
                   <span>
                     {clipboardTarget.mode === 'direct_file'
                       ? 'Скопировать ссылку для Safari'
-                      : 'Скопировать адрес NEXUS Media для Safari'}
+                      : 'Скопировать адрес Untitled Media для Safari'}
                   </span>
                 </>
               )}
@@ -472,7 +472,7 @@ export function IOSDownloadSheet({
               <div className="alert-box alert-warning" role="status">
                 <span>
                   iOS ограничила доступ к буферу обмена. Используйте способ с
-                  удержанием ссылки ниже или откройте NEXUS Media напрямую в
+                  удержанием ссылки ниже или откройте Untitled Media напрямую в
                   Safari.
                 </span>
               </div>
@@ -575,7 +575,7 @@ export function IOSDownloadSheet({
             <span>
               {clipboardTarget.mode === 'direct_file'
                 ? 'Прямая ссылка скопирована. Вставьте её в Safari для потоковой загрузки в «Файлы → Загрузки».'
-                : 'Скопирован адрес NEXUS Media (без токена доступа). Откройте его в Safari.'}
+                : 'Скопирован адрес Untitled Media (без токена доступа). Откройте его в Safari.'}
             </span>
           </div>
         )}
@@ -608,7 +608,7 @@ export function IOSDownloadSheet({
             <p className="card-subtitle" style={{ marginTop: '8px' }}>
               {job.export_category === 'image'
                 ? 'Удерживайте изображение, чтобы выбрать «Сохранить в Фото».'
-                : 'Потоковый предпросмотр (HTTP Range) внутри NEXUS Media — кнопка «Закрыть» всегда доступна.'}
+                : 'Потоковый предпросмотр (HTTP Range) внутри Untitled Media — кнопка «Закрыть» всегда доступна.'}
             </p>
           </div>
         )}

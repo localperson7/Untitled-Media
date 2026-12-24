@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-# NEXUS Media — Hardened Isolated Cloud Test Backend Image (M7.8.6, Render Free Target)
+# Untitled Media — Hardened Isolated Cloud Test Backend Image (M7.8.6, Render Free Target)
 # Base digest independently verified via `docker manifest inspect public.ecr.aws/docker/library/python:3.13-slim`
 # Build from repository root:
 #   docker build -f deploy/cloud-test/Dockerfile -t nexus-media-cloud-test:m7.8.6 .

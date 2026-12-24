@@ -1,3 +1,4 @@
+import { BrandMark } from './Brand';
 import {
   Activity,
   CheckCircle2,
@@ -39,12 +40,9 @@ export function MobileNav({
     <>
       <header className="mobile-header">
         <div className="brand-identity">
-          <div className="brand-mark" aria-hidden="true">
-            N
-            <span className="brand-tally" />
-          </div>
+          <BrandMark size={32} />
           <div>
-            <div className="brand-title">NEXUS Media</div>
+            <div className="brand-title">Untitled Media</div>
           </div>
         </div>
         <div style={{ display: 'flex', gap: '8px' }}>

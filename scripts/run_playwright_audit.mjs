@@ -130,7 +130,7 @@ async function main() {
     });
 
     // Unlock using access code (sets HttpOnly SameSite=Strict cookie)
-    await mPage.getByLabel('Код доступа к NEXUS Media').fill(testAccessToken);
+    await mPage.getByLabel('Код доступа к Untitled Media').fill(testAccessToken);
     await mPage.getByRole('button', { name: 'Открыть доступ' }).click();
     await mPage.waitForSelector('text=Источник медиапотока', { timeout: 8000 });
 
@@ -208,7 +208,7 @@ async function main() {
     });
     const dPage = await desktopCtx.newPage();
     await dPage.goto('http://127.0.0.1:8000', { waitUntil: 'networkidle' });
-    await dPage.getByLabel('Код доступа к NEXUS Media').fill(testAccessToken);
+    await dPage.getByLabel('Код доступа к Untitled Media').fill(testAccessToken);
     await dPage.getByRole('button', { name: 'Открыть доступ' }).click();
     await dPage.waitForSelector('text=SSE поток активен', { timeout: 10000 });
 

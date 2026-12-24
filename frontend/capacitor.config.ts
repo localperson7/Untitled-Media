@@ -2,19 +2,19 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'io.github.localperson7.nexusmedia',
-  appName: 'NEXUS Media',
+  appName: 'Untitled Media',
   webDir: 'dist',
   server: {
     androidScheme: 'https',
   },
   android: {
     allowMixedContent: false,
-    backgroundColor: '#141415',
+    backgroundColor: '#0b0c0e',
   },
   plugins: {
     StatusBar: {
       style: 'DARK',
-      backgroundColor: '#141415',
+      backgroundColor: '#0b0c0e',
       overlaysWebView: false,
     },
     Keyboard: {

@@ -1,3 +1,4 @@
+import { BrandMark } from './Brand';
 import React, { useState } from 'react';
 import { AlertCircle, KeyRound, Loader2, Shield } from 'lucide-react';
 import { ApiError, loginWithAccessToken } from '../api';
@@ -24,7 +25,7 @@ export function AccessLockView({ onAuthenticated }: AccessLockViewProps) {
       if (err instanceof ApiError) {
         setError(err.message);
       } else {
-        setError('Не удалось связаться с сервером NEXUS Media');
+        setError('Не удалось связаться с сервером Untitled Media');
       }
     } finally {
       setSubmitting(false);
@@ -35,12 +36,9 @@ export function AccessLockView({ onAuthenticated }: AccessLockViewProps) {
     <div className="lock-screen">
       <section className="surface-card lock-card" aria-label="Авторизация доступа">
         <div className="brand-identity" style={{ marginBottom: '20px' }}>
-          <div className="brand-mark" aria-hidden="true">
-            N
-            <span className="brand-tally" />
-          </div>
+          <BrandMark size={32} />
           <div>
-            <div className="brand-title">NEXUS Media</div>
+            <div className="brand-title">Untitled Media</div>
             <div className="brand-subtitle">Личный узел обработки медиа</div>
           </div>
         </div>
@@ -64,7 +62,7 @@ export function AccessLockView({ onAuthenticated }: AccessLockViewProps) {
               value={token}
               onChange={(e) => setToken(e.target.value)}
               placeholder="Введите код доступа"
-              aria-label="Код доступа к NEXUS Media"
+              aria-label="Код доступа к Untitled Media"
               autoComplete="current-password"
               autoFocus
               required

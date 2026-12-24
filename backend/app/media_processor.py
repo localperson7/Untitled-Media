@@ -91,7 +91,7 @@ async def _stream_download_direct(
     """Safely stream a direct file with redirect validation, strict size cap, and real speed/ETA."""
     current_url = validate_and_resolve_url(url, allow_loopback=allow_loopback)
     headers = {
-        "User-Agent": "NEXUS-Media/0.2 (+https://nexus.local; responsible-media-exporter)",
+        "User-Agent": "Untitled-Media/0.2 (responsible-media-exporter)",
     }
 
     total_written = 0

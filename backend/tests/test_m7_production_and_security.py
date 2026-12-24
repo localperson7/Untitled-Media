@@ -20,7 +20,7 @@ async def test_unified_production_server_routes_and_headers():
         root_resp = await client.get("/")
         assert root_resp.status_code == 200
         assert "text/html" in root_resp.headers["content-type"]
-        assert "NEXUS Media" in root_resp.text
+        assert "Untitled Media" in root_resp.text
         head_resp = await client.head("/")
         assert head_resp.status_code == 200
         assert root_resp.headers["x-content-type-options"] == "nosniff"

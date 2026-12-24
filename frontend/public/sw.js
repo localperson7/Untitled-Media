@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nexus-media-shell-v5';
+const CACHE_NAME = 'nexus-media-shell-v6';
 const APP_SHELL_ASSETS = [
   '/',
   '/index.html',
@@ -7,6 +7,10 @@ const APP_SHELL_ASSETS = [
   '/icon-192.png',
   '/icon-512.png',
   '/apple-touch-icon.png',
+  '/fonts/fonts.css',
+  '/fonts/Unbounded-Variable.woff2',
+  '/fonts/GolosText-Variable.woff2',
+  '/fonts/JetBrainsMono-Variable.woff2',
 ];
 
 self.addEventListener('install', (event) => {

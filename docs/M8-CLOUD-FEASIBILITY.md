@@ -1,4 +1,4 @@
-# NEXUS Media — M8.0 Zero-Cost Cloud Feasibility Audit
+# Untitled Media — M8.0 Zero-Cost Cloud Feasibility Audit
 
 **Date of verification:** 2026-11-22  
 **Project state:** `v0.1.0-beta` (public release), active local branch `fix/m7-6-ios-download-tiktok-diag` (M7.6B locally activated; **physical iPhone Safari/PWA acceptance still pending**)  
@@ -108,7 +108,7 @@ Measured locally on **2026-11-22** using `os.wait4()` kernel `rusage` (`ru_maxrs
 ## 4. Provider & Platform Constraints (Honest Reality)
 
 - **TikTok:** Locally blocked at the host ISP TLS layer (`504 SOURCE_NETWORK_TIMEOUT`). Cloud migration does **not** guarantee TikTok will work — TikTok frequently blocks cloud datacenter IP ranges with captchas or empty responses (`403 SOURCE_RESTRICTED`).
-- **YouTube & Instagram:** Cloud datacenter IPs (including Render's AWS/GCP infrastructure) are frequently challenged by YouTube (`Sign in to confirm you're not a bot`) and Instagram (login walls). Because NEXUS Media strictly refuses cookie harvesting and authentication bypass, **public cloud success rates for YouTube/Instagram will be lower and less predictable than self-hosted residential PCs**.
+- **YouTube & Instagram:** Cloud datacenter IPs (including Render's AWS/GCP infrastructure) are frequently challenged by YouTube (`Sign in to confirm you're not a bot`) and Instagram (login walls). Because Untitled Media strictly refuses cookie harvesting and authentication bypass, **public cloud success rates for YouTube/Instagram will be lower and less predictable than self-hosted residential PCs**.
 - **Best-performing cloud beta sources:** Permitted direct media URLs (`.mp4`, `.mp3`, `.jpg`, `.png`, `.webp`), open-licensed archives (Wikimedia Commons, Archive.org), and public Pinterest image pins — plus best-effort public YouTube when not bot-challenged.
 - **M7.6 iPhone Acceptance:** Physical iPhone Safari/PWA download acceptance remains **pending owner verification** and must be completed before promoting any public cloud beta.
 
@@ -120,4 +120,4 @@ Measured locally on **2026-11-22** using `os.wait4()` kernel `rusage` (`ru_maxrs
 
 - **Full intended product at $0 (100+ MB videos, server-side transcoding, 24/7 no-sleep availability, reliable YouTube/TikTok/Instagram for arbitrary public traffic):** **NOT FEASIBLE** under strict `$0` / no-credit-card constraints.
 - **Restricted $0 Public Beta / Demo (Cloudflare Pages frontend + Render Free Docker backend, copy-only MP4 / MP3 / original images, `<= 25 MB`, `1` concurrent job, strict daily egress budget, Turnstile anti-bot, per-session job isolation, honest cold-start UX):** **FEASIBLE** with **zero risk of surprise charges** (no payment method attached; hard suspension at Render's 5 GB limit).
-- **Strategic Positioning:** Position the `$0` cloud deployment honestly as **"NEXUS Media Cloud Beta (Limited)"** for quick testing and small permitted files, while keeping **Self-Hosted NEXUS Media** as the full-power path for large videos, full H.264 transcoding, private residential IP reliability, and unlimited local bandwidth.
+- **Strategic Positioning:** Position the `$0` cloud deployment honestly as **"Untitled Media Cloud Beta (Limited)"** for quick testing and small permitted files, while keeping **Self-Hosted Untitled Media** as the full-power path for large videos, full H.264 transcoding, private residential IP reliability, and unlimited local bandwidth.

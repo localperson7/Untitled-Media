@@ -1,4 +1,4 @@
-# NEXUS Media — M8.0 Zero-Cost Cloud Architecture Design
+# Untitled Media — M8.0 Zero-Cost Cloud Architecture Design
 
 **Target Budget:** Strictly **$0/month** (no credit card / payment method)  
 **Target Mode:** **Restricted Public Beta / Demo** (while preserving 100% backward compatibility with the existing local self-hosted single-origin server)
@@ -111,7 +111,7 @@ Both modes run from the **exact same codebase**, controlled solely by `NEXUS_MED
 ## 5. Honest Operational Limitations of the `$0` Architecture
 
 1. **Not 24/7 Instant:** Render Free spins down after 15 minutes of inactivity; the first user after idle waits `30–60 s` for container startup.
-2. **Not for Large Videos or Transcoding:** Files `> 25 MB` and non-H.264 streams requiring `libx264` re-encoding are explicitly rejected in `cloud_beta` with a clear message directing users to self-hosted NEXUS Media.
+2. **Not for Large Videos or Transcoding:** Files `> 25 MB` and non-H.264 streams requiring `libx264` re-encoding are explicitly rejected in `cloud_beta` with a clear message directing users to self-hosted Untitled Media.
 3. **Strict Public Volume Ceiling:** At `120 MB/day` (`~3.6 GB/month`), the beta supports roughly `10–60` small downloads per day across all public visitors. Once reached, the API pauses new jobs until the next UTC day (never incurring charges).
 4. **Cross-Origin Cookie Caveat on iOS Safari (ITP):** If the frontend is hosted on `*.pages.dev` and the backend on `*.onrender.com`, Safari's Intelligent Tracking Prevention (ITP) blocks third-party `SameSite=None` cookies!
    - **Solution (zero cost, no domain purchase required):** In `cloud_beta` mode, issue a signed `X-Nexus-Session` bearer token stored in `sessionStorage` for `fetch()` calls, plus short-lived HMAC-signed download URLs (`?sig=...&exp=...`, valid for 15 minutes, bound to `job_id` + `owner_session_id`) for `<a href>` / iOS Safari inline opening and `EventSource` SSE — avoiding third-party cookie rejection completely without buying a custom domain!

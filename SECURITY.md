@@ -8,7 +8,7 @@
 
 ## Security Architecture & Boundaries
 
-NEXUS Media processes external URLs and invokes media tools (`yt-dlp`, `FFmpeg`, `ffprobe`). Because misconfigured media downloaders can easily become SSRF proxies, NEXUS Media enforces the following defenses:
+Untitled Media processes external URLs and invokes media tools (`yt-dlp`, `FFmpeg`, `ffprobe`). Because misconfigured media downloaders can easily become SSRF proxies, Untitled Media enforces the following defenses:
 
 1. **SSRF & URL Validation (`backend/app/security.py`)**:
    - Allows only `http` and `https` schemes.
@@ -26,7 +26,7 @@ NEXUS Media processes external URLs and invokes media tools (`yt-dlp`, `FFmpeg`,
    - Temporary job directories (`tmp_jobs/`) and SQLite storage (`storage/`) use restricted `0700`/`0600` permissions and automatic TTL cleanup.
    - Sensitive query parameters (`token`, `api_key`, `password`, `sig`, `cookie`, etc.) are masked before logging.
 4. **Deployment Guidance**:
-   - **Never** expose NEXUS Media as an unauthenticated public downloading proxy.
+   - **Never** expose Untitled Media as an unauthenticated public downloading proxy.
    - When using Tailscale for iPhone PWA access, use private **Tailscale Serve** only — **never** enable **Tailscale Funnel**.
 
 ## Reporting a Vulnerability

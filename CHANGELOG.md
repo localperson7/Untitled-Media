@@ -1,8 +1,14 @@
 # Changelog
 
-All notable changes to **NEXUS Media** are documented in this file.
+All notable changes to **Untitled Media** are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project uses pre-release semantic versioning during beta development.
+
+## [Unreleased]
+
+### Changed
+- NEXUS Media is now **Untitled Media**: living bracket mark, INK & FOG palette in the Obsidian (dark) and Fog (light) themes, Unbounded, Golos Text and JetBrains Mono served from the app itself instead of Google Fonts, new PWA and Android icons.
+- Unchanged on purpose, so installs and data keep working: `NEXUS_MEDIA_*` variables, the package ID, the database name, browser storage keys and the repository address.
 
 ## [0.1.1-beta] — 2026-12-07
 

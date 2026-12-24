@@ -1,1 +1,1 @@
-"""Automated test suite for NEXUS Media backend."""
+"""Automated test suite for Untitled Media backend."""

@@ -1,11 +1,11 @@
-# NEXUS Media (`v0.1.1-beta`)
+# Untitled Media (`v0.1.1-beta`)
 
 A web application, Progressive Web App (PWA), and **Android 10+ APK** for inspecting, converting, and exporting media that you own or have explicit permission to save.
 
-Built with **FastAPI**, **React**, **TypeScript**, **SQLite**, **yt-dlp**, and **FFmpeg**, NEXUS Media provides a quiet, studio-grade interface in Russian for desktop browsers and mobile devices (iPhone Safari PWA & Android PWA).
+Built with **FastAPI**, **React**, **TypeScript**, **SQLite**, **yt-dlp**, and **FFmpeg**, Untitled Media provides a quiet, studio-grade interface in Russian for desktop browsers and mobile devices (iPhone Safari PWA & Android PWA).
 
 > **Responsible Use Notice**
-> NEXUS Media is strictly intended for media that you created, own, or have permission to download (such as your own uploads, Creative Commons / open-licensed assets, or authorized direct media files). It does **not** bypass DRM, login walls, paywalls, or private account restrictions. Users are solely responsible for complying with applicable copyright laws and platform Terms of Service.
+> Untitled Media is strictly intended for media that you created, own, or have permission to download (such as your own uploads, Creative Commons / open-licensed assets, or authorized direct media files). It does **not** bypass DRM, login walls, paywalls, or private account restrictions. Users are solely responsible for complying with applicable copyright laws and platform Terms of Service.
 
 ---
 
@@ -13,7 +13,7 @@ Built with **FastAPI**, **React**, **TypeScript**, **SQLite**, **yt-dlp**, and *
 
 | Desktop — Dark Theme (Real 4K Stream Inspection) | Desktop — Light Theme |
 | :---: | :---: |
-| ![NEXUS Media Desktop Dark](docs/screenshots/desktop-dark.png) | ![NEXUS Media Desktop Light](docs/screenshots/desktop-light.png) |
+| ![Untitled Media Desktop Dark](docs/screenshots/desktop-dark.png) | ![Untitled Media Desktop Light](docs/screenshots/desktop-light.png) |
 
 | Mobile iPhone PWA (`390×844`) | iOS Safari Installation Guide | Node Telemetry & Security |
 | :---: | :---: | :---: |
@@ -59,7 +59,7 @@ flowchart LR
 | **YouTube** | Verified E2E (public videos) | Video (MP4 with actual resolutions), Audio Export (MP3) | Verified on public open videos (4K & 240p inspection, MP4 + MP3 export). Private, members-only, and DRM streams are not supported. |
 | **Pinterest** | Verified E2E (public image pins) | Video (MP4), Original Image | Public unauthenticated pins only (with SSRF-validated OpenGraph fallback for image pins). |
 | **TikTok** | Unverified (ISP/TLS dependent) | Video (MP4), Audio Export (MP3) | Provider implemented for public unauthenticated clips, but could not be verified E2E because the test host's ISP times out TLS handshakes to TikTok (`504 SOURCE_NETWORK_TIMEOUT`). |
-| **Instagram** | Limited public mode | Video (MP4), Original Image | Public unauthenticated posts only; Instagram frequently requires login, which NEXUS Media intentionally does not bypass. |
+| **Instagram** | Limited public mode | Video (MP4), Original Image | Public unauthenticated posts only; Instagram frequently requires login, which Untitled Media intentionally does not bypass. |
 | **Other `yt-dlp`-compatible public sites** | Best-effort | Video, Audio, Image | Public pages such as Wikimedia Commons, Archive.org, or Vimeo where streams are openly accessible. |
 | **DRM / Private / Login-Required** | **Not Supported** | — | Widevine/PlayReady DRM circumvention, cookie harvesting, and authentication bypass are explicitly excluded. |
 
@@ -100,7 +100,7 @@ npm run build
 
 In **fish** shell:
 ```fish
-cd ~/Projects/NEXUS-Media/backend
+cd ~/Projects/Untitled/Untitled-Media/backend
 source .venv/bin/activate.fish
 # Optional: set a private access code before exposing over Tailscale Serve
 set -x NEXUS_MEDIA_ACCESS_TOKEN "choose-a-strong-personal-token"
@@ -109,7 +109,7 @@ uvicorn app.main:app --host 127.0.0.1 --port 8000
 
 In **bash / zsh**:
 ```bash
-cd ~/Projects/NEXUS-Media/backend
+cd ~/Projects/Untitled/Untitled-Media/backend
 source .venv/bin/activate
 # Optional:
 export NEXUS_MEDIA_ACCESS_TOKEN="choose-a-strong-personal-token"
@@ -128,7 +128,7 @@ See [`.env.example`](.env.example) for all supported `NEXUS_MEDIA_*` configurati
 
 ## Private HTTPS Access for iPhone PWA (Tailscale Serve)
 
-NEXUS Media is designed to remain bound to `127.0.0.1` and **should never be exposed publicly without authentication**.
+Untitled Media is designed to remain bound to `127.0.0.1` and **should never be exposed publicly without authentication**.
 
 For private remote access from your own iPhone over HTTPS (required by iOS Safari for Service Workers and standalone PWA installation), use **Tailscale Serve** within your private tailnet (**never** `tailscale funnel`). Full setup and teardown steps are documented in:
 
@@ -165,7 +165,7 @@ Download `NEXUS-Media-v0.1.1-beta.apk` from [GitHub Releases](https://github.com
 ### Android Installation Steps
 1. Download `NEXUS-Media-v0.1.1-beta.apk` on your Android 10+ device.
 2. Open the downloaded `.apk` file and allow installation from your browser/file manager if prompted ("Install unknown apps").
-3. Launch **NEXUS Media** and paste a supported public media URL.
+3. Launch **Untitled Media** and paste a supported public media URL.
    *(Note: If the free cloud backend has been idle for 15+ minutes, the first request may take 30–60 seconds while the server wakes up.)*
 
 ---
@@ -174,8 +174,8 @@ Download `NEXUS-Media-v0.1.1-beta.apk` from [GitHub Releases](https://github.com
 
 - **Public Cloud Beta Constraints**: The default Render Free backend enforces a `25 MB` max file size, `10 min` max duration, `1` concurrent job, `15 min` temporary file TTL, remux-only MP4 (no `libx264` re-encoding), and spins down after 15 minutes of inactivity (`30–60 s` cold start).
 - **TikTok Experimental / Unavailable**: TikTok support is marked experimental and is outside the scope of this release.
-- **YouTube on Datacenter IPs**: Public YouTube inspection on the shared Render datacenter IP may return `403 PRIVATE_OR_AUTH_REQUIRED` due to YouTube's datacenter bot-check / sign-in gate (NEXUS Media intentionally does not bypass auth or anti-bot gates). Self-hosting locally or on a residential network avoids this.
-- **Instagram Depends on Public Availability**: Instagram frequently enforces login walls and IP-based limits; NEXUS Media intentionally does not bypass authentication or use session cookies.
+- **YouTube on Datacenter IPs**: Public YouTube inspection on the shared Render datacenter IP may return `403 PRIVATE_OR_AUTH_REQUIRED` due to YouTube's datacenter bot-check / sign-in gate (Untitled Media intentionally does not bypass auth or anti-bot gates). Self-hosting locally or on a residential network avoids this.
+- **Instagram Depends on Public Availability**: Instagram frequently enforces login walls and IP-based limits; Untitled Media intentionally does not bypass authentication or use session cookies.
 - **Physical Android Device Verification Pending**: The `v0.1.1-beta` APK was compiled, signed (`apksigner verify` v2), and tested via Gradle unit tests, Vitest, Pytest, and live Render API end-to-end checks; physical Android 10+ device runtime testing was not performed on this host.
 - **Primary UI Language**: The user interface is currently in Russian; internal code, APIs, and contributor documentation are in English.
 
@@ -198,6 +198,6 @@ Download `NEXUS-Media-v0.1.1-beta.apk` from [GitHub Releases](https://github.com
 
 ## License
 
-NEXUS Media's original source code is licensed under the **MIT License** — see [LICENSE](LICENSE) (`Copyright (c) 2026 localperson`).
+Untitled Media's original source code is licensed under the **MIT License** — see [LICENSE](LICENSE) (`Copyright (c) 2026 localperson`).
 
-> The MIT License applies **only** to the original source code of NEXUS Media. Third-party dependencies and assets remain subject to their respective licenses, and the MIT License does **not** grant permission to download or redistribute copyrighted third-party media.
+> The MIT License applies **only** to the original source code of Untitled Media. Third-party dependencies and assets remain subject to their respective licenses, and the MIT License does **not** grant permission to download or redistribute copyrighted third-party media.

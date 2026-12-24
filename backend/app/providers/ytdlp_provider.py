@@ -84,7 +84,7 @@ def _translate_ytdlp_error(stderr_text: str, source_name: str) -> ProviderError:
             return ProviderError(
                 "TIKTOK_NETWORK_BLOCKED",
                 (
-                    "Сервер NEXUS Media не смог завершить TLS-соединение с TikTok "
+                    "Сервер Untitled Media не смог завершить TLS-соединение с TikTok "
                     "(таймаут рукопожатия). Домены TikTok ограничены на уровне сети или "
                     "провайдера текущего сервера — это не ошибка ссылки и не сбой приложения. "
                     "Для обработки публичных роликов TikTok требуется размещение сервера в сети "
@@ -131,7 +131,7 @@ def _translate_ytdlp_error(stderr_text: str, source_name: str) -> ProviderError:
     if "drm" in low or "widevine" in low or "playready" in low:
         return ProviderError(
             "DRM_PROTECTED",
-            f"Контент на {source_name} защищён DRM. NEXUS Media не обходит технические средства защиты авторских прав.",
+            f"Контент на {source_name} защищён DRM. Untitled Media не обходит технические средства защиты авторских прав.",
             status_code=403,
         )
     if any(
@@ -144,7 +144,7 @@ def _translate_ytdlp_error(stderr_text: str, source_name: str) -> ProviderError:
     ):
         return ProviderError(
             "SOURCE_RESTRICTED",
-            f"Платформа {source_name} ограничила автоматический доступ с IP-адреса сервера (антибот/капча). NEXUS Media не обходит ограничения доступа.",
+            f"Платформа {source_name} ограничила автоматический доступ с IP-адреса сервера (антибот/капча). Untitled Media не обходит ограничения доступа.",
             status_code=403,
         )
     if any(
@@ -627,7 +627,7 @@ class PinterestProvider(YtDlpBaseProvider):
         """Fallback for public Pinterest image pins where yt-dlp reports 'No video formats found'."""
         validated_page_url = validate_and_resolve_url(url)
         headers = {
-            "User-Agent": "NEXUS-Media/0.1 (+https://github.com/nexus-media; media-inspector)",
+            "User-Agent": "Untitled-Media/0.1 (media-inspector)",
             "Accept": "text/html,application/xhtml+xml",
         }
         max_html_bytes = 2_500_000
