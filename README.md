@@ -77,22 +77,38 @@ flowchart LR
 
 ## Installation & Quick Start
 
+Run the blocks in order in one terminal. They work in fish, bash and zsh unless noted.
+
+### 0. System packages (CachyOS / Arch Linux)
+
+```sh
+sudo pacman -Syu --needed git python uv ffmpeg
+command -v npm >/dev/null || sudo pacman -S --needed nodejs npm
+```
+
+The second line installs Node.js only when it is missing, because `nodejs` conflicts with the `nodejs-lts-*` packages.
+
 ### 1. Clone and install backend dependencies
 
-```bash
-git clone <repository-url>
-cd NEXUS-Media/backend
+```sh
+git clone https://github.com/localperson7/Untitled-Media.git
+cd Untitled-Media/backend
 uv venv .venv
 uv pip install -e ".[dev]"
 ```
 
-*(Or with standard Python `venv`: `python3 -m venv .venv && .venv/bin/pip install -e ".[dev]"`.)*
+Without `uv`, replace the last two lines with standard Python `venv`:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -e ".[dev]"
+```
 
 ### 2. Install frontend dependencies and build production bundle
 
 ```bash
 cd ../frontend
-npm install
+npm ci
 npm run build
 ```
 
@@ -100,19 +116,19 @@ npm run build
 
 In **fish** shell:
 ```fish
-cd ~/Projects/Untitled/Untitled-Media/backend
+cd ../backend
 source .venv/bin/activate.fish
-# Optional: set a private access code before exposing over Tailscale Serve
-set -x NEXUS_MEDIA_ACCESS_TOKEN "choose-a-strong-personal-token"
+# Optional, required before Tailscale Serve: uncomment and set your own access code
+# set -x NEXUS_MEDIA_ACCESS_TOKEN "choose-a-strong-personal-token"
 uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
 In **bash / zsh**:
 ```bash
-cd ~/Projects/Untitled/Untitled-Media/backend
+cd ../backend
 source .venv/bin/activate
-# Optional:
-export NEXUS_MEDIA_ACCESS_TOKEN="choose-a-strong-personal-token"
+# Optional, required before Tailscale Serve: uncomment and set your own access code
+# export NEXUS_MEDIA_ACCESS_TOKEN="choose-a-strong-personal-token"
 uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
@@ -139,13 +155,15 @@ For private remote access from your own iPhone over HTTPS (required by iOS Safar
 
 ## Testing
 
+From the repository root:
+
 ```bash
 # 1. Build frontend production bundle & run Vitest unit tests
 cd frontend
 npm run test
 npm run build
 
-# 2. Run full backend pytest suite (27 tests: security/SSRF, providers, SQLite, SSE, unified server)
+# 2. Run full backend pytest suite (130 tests: security/SSRF, providers, SQLite, SSE, unified server)
 cd ../backend
 .venv/bin/pytest -v
 ```
@@ -154,7 +172,7 @@ cd ../backend
 
 ## Android APK (`v0.1.1-beta`)
 
-Download `NEXUS-Media-v0.1.1-beta.apk` from [GitHub Releases](https://github.com/localperson7/NEXUS-Media/releases/tag/v0.1.1-beta):
+Download `NEXUS-Media-v0.1.1-beta.apk` from [GitHub Releases](https://github.com/localperson7/Untitled-Media/releases/tag/v0.1.1-beta):
 
 - **Minimum OS**: Android 10 (API 29) and newer
 - **Package ID**: `io.github.localperson7.nexusmedia`

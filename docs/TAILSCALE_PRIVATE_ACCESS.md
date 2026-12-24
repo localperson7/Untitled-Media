@@ -35,11 +35,11 @@ sudo tailscale up
 
 ```fish
 # Сборка актуального production-фронтенда (если были изменения):
-cd ~/Projects/Untitled/Untitled-Media/frontend
+cd Untitled-Media/frontend
 npm run build
 
 # Запуск единого сервера FastAPI (строго на localhost 127.0.0.1:8000):
-cd ~/Projects/Untitled/Untitled-Media/backend
+cd ../backend
 source .venv/bin/activate.fish
 set -x NEXUS_MEDIA_ACCESS_TOKEN "придумайте-длинный-личный-код"
 uvicorn app.main:app --host 127.0.0.1 --port 8000
