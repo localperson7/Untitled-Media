@@ -215,8 +215,7 @@ impl Jobs {
         }
         let ext = file.extension().map_or("bin".into(), |e| e.to_string_lossy().into_owned());
         let title: String = job["title"].as_str().unwrap_or("").chars().map(|c| if c.is_control() || "/\\:*?\"<>|".contains(c) { ' ' } else { c }).take(80).collect();
-        let title = if title.trim().is_empty() { "media" } else { title.trim() };
-        Ok((format!("{title}.{ext}"), file.metadata().map_err(|e| e.to_string())?.len()))
+        Ok((file_name(&title, &ext), file.metadata().map_err(|e| e.to_string())?.len()))
     }
     /// The one file of a finished job.
     pub fn file(&self, id: &str) -> Option<PathBuf> {
@@ -273,6 +272,16 @@ impl Jobs {
     }
 }
 
+/// A picture's title is often its file name already: the ending is not written twice.
+fn file_name(title: &str, ext: &str) -> String {
+    let title = title.trim();
+    let title = match title.rsplit_once('.') {
+        Some((stem, end)) if end.eq_ignore_ascii_case(ext) => stem.trim(),
+        _ => title,
+    };
+    format!("{}.{ext}", if title.is_empty() { "media" } else { title })
+}
+
 fn stop(group: i32) {
     if group > 1 {
         // SAFETY: a signal to the process group that was started for one job.
@@ -294,7 +303,7 @@ fn fetch_picture(link: &str, to: &std::path::Path, allowed: fn(std::net::IpAddr)
         }
         Ok(found)
     };
-    let agent = ureq::builder().redirects(5).resolver(resolver).timeout(std::time::Duration::from_secs(60)).build();
+    let agent = ureq::builder().redirects(5).resolver(resolver).user_agent("Mozilla/5.0").timeout(std::time::Duration::from_secs(60)).build();
     let answer = agent.get(link).call().map_err(|e| e.to_string())?;
     // More than five steps: ureq hands back the redirect itself.
     if answer.status() != 200 {
@@ -330,6 +339,13 @@ mod picture_tests {
         format!("HTTP/1.1 302 Found\r\nLocation: {to}\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
     }
     const PICTURE: &str = "HTTP/1.1 200 OK\r\nContent-Type: image/png\r\nContent-Length: 4\r\nConnection: close\r\n\r\nPNG!";
+
+    #[test]
+    fn the_ending_is_written_once() {
+        assert_eq!(super::file_name("ant.JPG", "jpg"), "ant.jpg");
+        assert_eq!(super::file_name("v1.2 demo", "mp4"), "v1.2 demo.mp4");
+        assert_eq!(super::file_name("  ", "mp3"), "media.mp3");
+    }
 
     #[test]
     fn a_redirect_to_the_picture_is_followed() {

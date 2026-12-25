@@ -148,6 +148,15 @@ fn picture_direct(link: &url::Url) -> Option<Value> {
     Some(image_answer(link.as_str(), "Изображение Pinterest", ("pinterest", "Pinterest"), ext))
 }
 
+/// yt-dlp says nothing about the codecs of a plain file, so a picture would pass for sound.
+fn has_sound(info: &Value) -> bool {
+    if info["ext"].as_str().is_some_and(|e| ["jpg", "jpeg", "png", "webp", "gif"].contains(&e.to_ascii_lowercase().as_str())) {
+        return false;
+    }
+    !info.is_null() && info["acodec"].as_str() != Some("none")
+        || info["formats"].as_array().is_some_and(|all| all.iter().any(|f| f["acodec"].as_str().is_some_and(|a| a != "none")))
+}
+
 pub async fn inspect(link: &str) -> Result<Value, Failure> {
     let link = link.to_string();
     let url = tokio::task::spawn_blocking(move || public(&link)).await.map_err(|_| Failure::inner())??;
@@ -163,8 +172,7 @@ pub async fn inspect(link: &str) -> Result<Value, Failure> {
         .map_err(|_| fail(500, "NO_YTDLP", "На компьютере не найдена программа yt-dlp."))?;
     let info: Value = if out.status.success() { serde_json::from_slice(&out.stdout).map_err(|_| Failure::inner())? } else { Value::Null };
     let videos = resolutions(&info);
-    let sound = !info.is_null() && info["acodec"].as_str() != Some("none")
-        || info["formats"].as_array().is_some_and(|all| all.iter().any(|f| f["acodec"].as_str().is_some_and(|a| a != "none")));
+    let sound = has_sound(&info);
     if videos.is_empty() && !sound {
         let page = url.clone();
         if let Ok(Some(found)) = tokio::task::spawn_blocking(move || picture(&page)).await {
@@ -194,6 +202,13 @@ pub async fn inspect(link: &str) -> Result<Value, Failure> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn a_picture_is_not_sound() {
+        assert!(!has_sound(&json!({ "ext": "jpg", "direct": true })));
+        assert!(!has_sound(&Value::Null));
+        assert!(has_sound(&json!({ "ext": "mp3" })));
+        assert!(has_sound(&json!({ "ext": "mp4", "formats": [{ "acodec": "mp4a" }] })));
+    }
     #[test]
     fn links_into_the_home_are_refused() {
         for bad in ["file:///etc/passwd", "http://127.0.0.1:8000/", "http://[::1]/", "http://192.168.0.1/", "http://[::ffff:10.0.0.1]/", "ftp://a.b/", "http://u:p@example.com/"] {

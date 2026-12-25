@@ -32,6 +32,10 @@ import { SafariInstallSheet } from './components/SafariInstallSheet';
 import { SettingsView } from './components/SettingsView';
 import { Sidebar } from './components/Sidebar';
 import { useJobEvents } from './hooks/useJobEvents';
+import { Title } from './components/Title';
+import { Matter } from './field/Matter';
+import type { Cue } from './field/field';
+import { changeTone } from './utils/tone';
 import type {
   ExportFormat,
   HealthResponse,
@@ -73,22 +77,10 @@ function loadPreferences(): UserPreferences {
 }
 
 const TAB_TITLES: Record<NavTab, { title: string; meta: string }> = {
-  home: {
-    title: 'Инспектор медиапотоков',
-    meta: 'MP4 · MP3 Аудиоэкспорт · Оригиналы изображений',
-  },
-  active: {
-    title: 'Текущие задачи обработки',
-    meta: 'Потоковые обновления SSE · yt-dlp / FFmpeg',
-  },
-  completed: {
-    title: 'История и готовые файлы',
-    meta: 'Локальная база SQLite · выдача на устройство',
-  },
-  settings: {
-    title: 'Настройки и источники',
-    meta: 'Параметры узла, SQLite и политика SSRF',
-  },
+  home: { title: 'Сохранить', meta: 'Видео, звук или картинку по ссылке' },
+  active: { title: 'Задачи', meta: 'То, что скачивается прямо сейчас' },
+  completed: { title: 'История', meta: 'Готовые файлы и прошлые ссылки' },
+  settings: { title: 'Настройки', meta: 'Тема, качество звука и источники' },
 };
 
 export function App() {
@@ -205,9 +197,9 @@ export function App() {
   };
 
   const toggleTheme = () => {
-    updatePreferences({
-      theme: preferences.theme === 'dark' ? 'light' : 'dark',
-    });
+    changeTone(document.activeElement, () =>
+      updatePreferences({ theme: preferences.theme === 'dark' ? 'light' : 'dark' })
+    );
   };
 
   const checkAuth = useCallback(async () => {
@@ -483,11 +475,26 @@ export function App() {
   }
 
   const currentHeader = TAB_TITLES[activeTab];
+
+  // What the matter is and where it stands: large beside an empty page, small once there is something to read.
+  const large: Cue = { form: 'media', x: 1.5, y: -0.1, s: 0.8, m: { x: 0.62, y: 1.3, s: 0.2 } };
+  const aside: Cue = { form: 'brackets', x: 2.05, y: 0.95, s: 0.26, m: { x: 0.7, y: 1.5, s: 0.11 } };
+  const cue: Cue =
+    activeTab === 'home'
+      ? inspecting
+        ? { ...(inspectedMedia ? aside : large), form: 'mind', spike: 1.7 }
+        : inspectedMedia
+          ? aside
+          : { ...large, spike: inspectError ? 2.4 : 1 }
+      : activeTab === 'active' && activeJobsCount > 0
+        ? { ...aside, form: 'mind', s: 0.34, spike: 1.6 }
+        : aside;
   const showOfflineBanner =
     sseState === 'offline' || (!serverReachable && sseState === 'reconnecting');
 
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-view={activeTab}>
+      <Matter cue={cue} dark={preferences.theme === 'dark'} />
       <Sidebar
         activeTab={activeTab}
         onSelectTab={setActiveTab}
@@ -514,7 +521,7 @@ export function App() {
         <main className="main-workspace">
           <div className="workspace-topbar">
             <div className="topbar-title-group">
-              <h1 className="page-title">{currentHeader.title}</h1>
+              <Title text={currentHeader.title} />
               <span className="page-context-meta">{currentHeader.meta}</span>
             </div>
 

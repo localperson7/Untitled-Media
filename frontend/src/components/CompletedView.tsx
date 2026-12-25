@@ -90,7 +90,7 @@ export function CompletedView({
         <h3 className="card-title">История загрузок пуста</h3>
         <p className="card-subtitle">
           Завершённые экспорты видео MP4, аудиоэкспорты MP3 и оригинальные
-          изображения сохраняются в локальной базе SQLite и отображаются здесь
+          изображения сохраняются в истории и отображаются здесь
         </p>
         <button
           type="button"
@@ -165,7 +165,7 @@ export function CompletedView({
             className="btn btn-secondary"
             disabled={cleaning || availableCount === 0}
             onClick={onCleanupAll}
-            title="Удаляет временные файлы с диска, сохраняя записи в истории SQLite"
+            title="Удаляет временные файлы с диска, сохраняя записи в истории"
           >
             <Trash2 size={16} strokeWidth={1.5} />
             <span>
@@ -343,7 +343,7 @@ export function CompletedView({
                       className="btn btn-ghost"
                       onClick={() => onDeleteJob(job.job_id)}
                       aria-label={`Удалить запись ${job.title}`}
-                      title="Удалить запись из истории SQLite"
+                      title="Удалить запись из истории"
                     >
                       <Trash2 size={16} strokeWidth={1.5} />
                     </button>

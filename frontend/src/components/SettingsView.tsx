@@ -254,7 +254,7 @@ export function SettingsView({
             <span className="spec-value">{health?.ytdlp_version || '—'}</span>
           </div>
           <div className="spec-row">
-            <span className="spec-label">База истории SQLite</span>
+            <span className="spec-label">База истории</span>
             <span className="spec-value">
               {health?.database
                 ? `Схема v${health.database.schema_version} · записей: ${health.database.persisted_jobs}`
@@ -305,7 +305,7 @@ export function SettingsView({
             {cleanupMessage ||
               `Автоочистка временных файлов через ${
                 health?.limits.job_ttl_minutes || 60
-              } мин (история SQLite сохраняется)`}
+              } мин (история сохраняется)`}
           </span>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
             {authRequired && (
