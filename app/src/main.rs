@@ -168,8 +168,26 @@ async fn guard(State(port): State<u16>, request: Request, next: Next) -> Respons
     response
 }
 
-fn open(address: &str) {
-    let _ = std::process::Command::new("xdg-open").arg(address).spawn();
+/// A window of its own, with its own profile, so that closing it can be waited for.
+fn window(address: &str, root: &std::path::Path) -> std::io::Result<tokio::process::Child> {
+    tokio::process::Command::new("google-chrome-stable")
+        .arg(format!("--app={address}"))
+        .arg(format!("--user-data-dir={}", root.join("window").display()))
+        .args(["--class=untitled-media", "--password-store=basic", "--disable-background-mode", "--no-first-run", "--no-default-browser-check", "--window-size=1200,820"])
+        .stdout(std::process::Stdio::null())
+        .stderr(std::process::Stdio::null())
+        .spawn()
+}
+
+/// After the window is closed the program stays while something is being saved
+/// or a page still listens, and then ends: nothing is left running unseen.
+async fn linger(jobs: &Jobs) {
+    loop {
+        tokio::time::sleep(Duration::from_secs(3)).await;
+        if jobs.events.receiver_count() == 0 && !jobs.list().iter().any(active) {
+            return;
+        }
+    }
 }
 
 #[tokio::main]
@@ -177,16 +195,16 @@ async fn main() {
     let port: u16 = std::env::var("UNTITLED_MEDIA_PORT").ok().and_then(|p| p.parse().ok()).unwrap_or(7788);
     let quiet = std::env::args().any(|a| a == "--quiet");
     let address = format!("http://127.0.0.1:{port}");
+    let home = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
+    let root = std::env::var_os("UNTITLED_MEDIA_HOME").map(PathBuf::from).unwrap_or_else(|| home.join(".local/share/untitled-media"));
     let Ok(listener) = tokio::net::TcpListener::bind(("127.0.0.1", port)).await else {
         // It is running already: show it.
         if !quiet {
-            open(&address);
+            let _ = window(&address, &root);
         }
         return;
     };
-    let home = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
-    let root = std::env::var_os("UNTITLED_MEDIA_HOME").map(PathBuf::from).unwrap_or_else(|| home.join(".local/share/untitled-media"));
-    let jobs = Jobs::open(root);
+    let jobs = Jobs::open(root.clone());
     let api = Router::new()
         .route("/api/auth/status", get(|| async { Json(json!({ "auth_required": false, "authenticated": true })) }))
         .route("/api/health", get(health))
@@ -204,7 +222,20 @@ async fn main() {
         .layer(middleware::from_fn_with_state(port, guard));
     println!("Untitled Media: {address}");
     if !quiet {
-        open(&address);
+        match window(&address, &root) {
+            Ok(mut child) => {
+                let jobs = jobs.clone();
+                tokio::spawn(async move {
+                    let _ = child.wait().await;
+                    linger(&jobs).await;
+                    std::process::exit(0);
+                });
+            }
+            // Without Chrome the page opens in the usual browser and the program stays.
+            Err(_) => {
+                let _ = std::process::Command::new("xdg-open").arg(&address).spawn();
+            }
+        }
     }
     let stop = async move {
         let mut term = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate()).ok();
