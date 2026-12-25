@@ -51,11 +51,11 @@ export function MobileNav({
               type="button"
               className="btn btn-secondary"
               onClick={onOpenSafariGuide}
-              aria-label="Установка PWA на iPhone"
+              aria-label="Установить на экран телефона"
               style={{ padding: '0 10px' }}
             >
               <Smartphone size={16} strokeWidth={1.5} />
-              <span>iOS PWA</span>
+              <span>Установить</span>
             </button>
           )}
           <button

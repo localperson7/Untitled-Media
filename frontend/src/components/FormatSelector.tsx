@@ -248,27 +248,9 @@ export function FormatSelector({
         {activeOption?.format === 'mp4' &&
           activeOption.resolutions.length > 0 && (
             <div>
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  marginBottom: '10px',
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: '13px',
-                    fontWeight: 500,
-                    color: 'var(--text-primary)',
-                  }}
-                >
-                  Доступные разрешения источника (
-                  {activeOption.resolutions.length})
-                </span>
-                <span className="page-context-meta">
-                  Без искусственного апскейла
-                </span>
+              <div className="resolution-head">
+                <span>Доступные разрешения источника ({activeOption.resolutions.length})</span>
+                <span>Без искусственного апскейла</span>
               </div>
 
               <div

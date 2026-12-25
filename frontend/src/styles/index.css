@@ -1686,8 +1686,8 @@ h2 {
 }
 
 /* The series: the matter, the room it hangs in, one header, pills. Obsidian and Fog only. */
-:root, [data-theme='dark'] { --room: radial-gradient(120% 90% at 54% 44%, #33373d 0, #17191d 55%, #0b0c0e 100%); --surface: rgba(20, 22, 26, 0.72); }
-[data-theme='light'] { --room: radial-gradient(120% 90% at 54% 44%, #e9ebec 0, #d5d8da 45%, #a9b0b5 100%); --surface: rgba(245, 247, 248, 0.74); }
+:root, [data-theme='dark'] { --room: #0b0c0e; --surface: #14161a; }
+[data-theme='light'] { --room: #e9ecee; --surface: #f5f7f8; }
 :root { --out: cubic-bezier(.16, 1, .3, 1); --gutter: clamp(16px, 4.4vw, 64px); }
 html { background: var(--bg-page); }
 body { background: transparent; }
@@ -1755,3 +1755,20 @@ html[data-toning] * { transition: none !important; }
 /* Content scrolls under the header and fades into it. */
 .sidebar::before { content: ''; position: absolute; inset: 0 0 -10px; z-index: -1; background: var(--surface); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); animation: header-in linear both; animation-timeline: scroll(root); animation-range: 0 60px; }
 @keyframes header-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* Pills and soft corners all the way down: no square admin corners on a phone. */
+.category-tag, .step-num { border-radius: 999px; }
+.sheet-panel { border-radius: 22px; }
+.step-item { border-radius: 14px; }
+.resolution-note { white-space: normal; }
+.resolution-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; margin-bottom: 10px; font-size: 13px; }
+.resolution-head > :first-child { font-weight: 500; }
+.resolution-head > :last-child { color: var(--text-secondary); }
+
+@media (max-width: 860px) {
+  /* The matter stands to the right of the first heading, never across its words. */
+  .app-shell[data-view='home'] .topbar-title-group { max-width: calc(100% - 92px); }
+  .mobile-bottom-nav { left: 10px; right: 10px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); padding: 5px; gap: 2px; border: 1px solid var(--border-hairline); border-radius: 999px; background: var(--surface); }
+  .mobile-nav-btn, .mobile-nav-btn.active { border-radius: 999px; }
+  .mobile-nav-btn:active { transform: scale(.96); }
+}
